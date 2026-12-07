@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedPlain AI — Plain-Language Health Literacy Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>MedPlain AI</h1>
+        <p>Turning complex lab &amp; vital numbers into calm, plain-language guidance for patients &amp; caregivers</p>
+      </div>
+      <div class="controls">
+        <span class="pill" id="provider-pill">Built-in Clinical Demo Mode</span>
+        <select id="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+        <select id="preset-select" aria-label="Sample Profile">
+          <option value="borderline_senior">Sample: Borderline Senior</option>
+          <option value="high_risk">Sample: Elevated Vitals</option>
+          <option value="healthy">Sample: Healthy Baseline</option>
+        </select>
+        <button class="btn btn-primary" id="btn-explain">Explain My Numbers</button>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Educational Tool Only:</strong> MedPlain AI translates public clinical reference ranges into plain language and prepares doctor questions. It is not a medical diagnosis or substitute for professional care.
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-title">Enter Synthetic / Sample Measurements</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-sys">Systolic BP (mmHg)</label>
+            <input id="in-sys" type="number" min="60" max="250" />
+          </div>
+          <div class="field">
+            <label for="in-dia">Diastolic BP (mmHg)</label>
+            <input id="in-dia" type="number" min="40" max="150" />
+          </div>
+          <div class="field">
+            <label for="in-a1c">HbA1c (%)</label>
+            <input id="in-a1c" type="number" step="0.1" min="3" max="16" />
+          </div>
+          <div class="field">
+            <label for="in-ldl">LDL Cholesterol (mg/dL)</label>
+            <input id="in-ldl" type="number" min="20" max="400" />
+          </div>
+          <div class="field">
+            <label for="in-spo2">Blood Oxygen SpO2 (%)</label>
+            <input id="in-spo2" type="number" min="60" max="100" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px;">
+          <label for="gemini-key">Optional Gemini API Key (BYOK — stays in browser only)</label>
+          <input id="gemini-key" type="password" style="width:100%;" placeholder="Leave blank for instant Offline Demo Mode" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Plain-Language Breakdown &amp; Doctor Prep</div>
+        <div id="metrics-list"></div>
+
+        <div class="ai-box">
+          <strong style="color:#6ee7b7;display:block;margin-bottom:4px;">Calm Plain-Language Summary</strong>
+          <p id="ai-summary"></p>
+          <strong style="color:#93c5fd;display:block;margin-top:10px;">3 Questions to Ask Your Doctor</strong>
+          <ul id="ai-questions"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="clinical_ranges.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
